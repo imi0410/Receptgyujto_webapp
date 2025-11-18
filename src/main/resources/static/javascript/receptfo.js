@@ -10,6 +10,10 @@ const descriptionInput = document.getElementById("description");
 const API = "/api/recipes";
 const userId = sessionStorage.getItem("userId");
 
+document.onmousemove = resetTimer;
+document.onkeydown = resetTimer;
+document.onclick = resetTimer;
+document.onscroll = resetTimer;
 
 //felhasznalo -----------------------------------
 
@@ -18,9 +22,20 @@ if (!userId) {
     window.location.href = "bejelentkezes.html";
 }
 
-function logout() {
+let timeout = 15 * 60 * 1000;
+let inactivitytimer;
+
+function resetTimer() {
+    clearTimeout(inactivitytimer);
+    inactivityTimer = setTimeout(logout, timeout);
+}
+
+async function logout() {
+    await fetch("/auth/kijelentkezes", {
+        method: "POST",
+        credentials: "include"
+    });
     sessionStorage.removeItem("userId");
-    alert("Sikeresen kijelentkeztél.");
     window.location.href = "bejelentkezes.html";
 }
 
@@ -297,3 +312,4 @@ async function editRecipe(id) {
 }
 
 loadMyRecipes();
+resetTimer();

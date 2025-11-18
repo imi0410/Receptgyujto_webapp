@@ -42,6 +42,9 @@ public class SecurityConfig {
                         .anyRequest().authenticated())
                 .sessionManagement(man -> man
                         .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
+                .sessionManagement(session ->
+                        session.maximumSessions(1).maxSessionsPreventsLogin(false)
+                )
                 .authenticationProvider(authenticationProvider())
                 .headers(headers -> headers.frameOptions(frameOptions -> frameOptions.sameOrigin()));;
 

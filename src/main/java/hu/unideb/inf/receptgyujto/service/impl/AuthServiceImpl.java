@@ -8,6 +8,10 @@ import hu.unideb.inf.receptgyujto.service.AuthService;
 import hu.unideb.inf.receptgyujto.service.dto.BejelentkezesDto;
 import hu.unideb.inf.receptgyujto.service.dto.RegisztracioDto;
 import hu.unideb.inf.receptgyujto.service.mapper.UserMapper;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -62,5 +66,15 @@ public class AuthServiceImpl implements AuthService {
             return bejelentkezett.getId();
         }
         return null;
+    }
+
+    @Override
+    public ResponseEntity<?> kijelentkezes(HttpServletRequest httpServletRequest) {
+        SecurityContextHolder.clearContext();
+        HttpSession session = httpServletRequest.getSession(false);
+        if (session != null) {
+            session.invalidate();
+        }
+        return new ResponseEntity<>("Kijelentkezve.", HttpStatus.OK);
     }
 }

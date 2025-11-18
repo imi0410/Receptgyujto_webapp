@@ -33,16 +33,21 @@ public class AuthController {
     }
 
     @PostMapping("/bejelentkezes")
-    public ResponseEntity<Map<String, Long>> bejelentkezes(@RequestBody BejelentkezesDto bejelentkezesDto, HttpServletRequest httpServletRequest) {
+    public ResponseEntity<?> bejelentkezes(@RequestBody BejelentkezesDto bejelentkezesDto, HttpServletRequest httpServletRequest) {
         Long id = authService.bejelentkezes(bejelentkezesDto);
         if(id != null) {
             SecurityContext securityContext = SecurityContextHolder.getContext();
             HttpSession httpSession = httpServletRequest.getSession(true);
             httpSession.setAttribute("SPRING_SECURITY_CONTEXT", securityContext);
+            httpSession.setMaxInactiveInterval(900);
             Map<String, Long> responseBody = new HashMap<>();
             responseBody.put("id", id);
             return new ResponseEntity<>(responseBody, HttpStatus.OK);
         }
         return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+    }
+    @PostMapping("/kijelentkezes")
+    public ResponseEntity<?> kijelentkezes(HttpServletRequest httpServletRequest) {
+        return authService.kijelentkezes(httpServletRequest);
     }
 }
